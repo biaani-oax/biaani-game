@@ -1,0 +1,15 @@
+[submodule "external/moodle"]
+	path = external/moodle
+	url = https://github.com/biaani-oax/moodle.git
+	branch = main
+	shallow = true
+[submodule "external/moodle-server"]
+	path = external/moodle-server
+	url = https://github.com/biaani-oax/moodle-server.git
+	branch = main
+	shallow = true
+[submodule "external/biaani-infra"]
+	path = external/biaani-infra
+	url = https://github.com/biaani-oax/biaani-infra.git
+	branch = main
+	shallow = true

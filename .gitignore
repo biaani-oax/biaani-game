@@ -1,0 +1,25 @@
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+
+# Editores
+.vscode/
+.idea/
+
+# Python (servicio y scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.sqlite3
+*.db
+
+# Node (si algún día se usa para pruebas)
+node_modules/
+
+# Generados
+dist/
+build/
+*.log

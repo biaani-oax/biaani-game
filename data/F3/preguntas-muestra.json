@@ -1,0 +1,23 @@
+{
+  "tema": "F3",
+  "titulo": "Fracciones que sí se juntan",
+  "nota": "Muestra para el demo. Las respuestas están verificadas. No modificar.",
+  "preguntas": [
+    {"id": "F3-N0-01", "nivel": 0, "enunciado": "2/7 + 3/7", "respuesta": "5/7", "senuelo": "5/14", "error": "sumar_todo"},
+    {"id": "F3-N0-03", "nivel": 0, "enunciado": "1/2 + 1/4", "respuesta": "3/4", "senuelo": "2/6", "error": "sumar_todo"},
+    {"id": "F3-N1-01", "nivel": 1, "enunciado": "1/2 + 1/3", "respuesta": "5/6", "senuelo": "2/5", "error": "sumar_todo"},
+    {"id": "F3-N1-02", "nivel": 1, "enunciado": "3/4 − 2/3", "respuesta": "1/12", "senuelo": "1/1", "error": "restar_todo"},
+    {"id": "F3-N1-06", "nivel": 1, "enunciado": "2 − 3/5", "respuesta": "7/5", "senuelo": "-1/5", "error": "negativo"},
+    {"id": "F3-N2-01", "nivel": 2, "enunciado": "En una partida, tu barra de vida baja 1/4 por una trampa y luego 1/3 por un jefe. ¿Qué fracción de la barra perdiste?", "respuesta": "7/12", "senuelo": "2/7", "error": "sumar_todo"},
+    {"id": "F3-N2-02", "nivel": 2, "enunciado": "Un tinaco lleno se usa 2/5 para lavar y 1/10 para regar. ¿Qué fracción queda?", "respuesta": "1/2", "senuelo": "12/15", "error": "olvidar_entero"},
+    {"id": "F3-J-01", "nivel": "jefe", "enunciado": "3/5 + 1/10", "respuesta": "7/10"},
+    {"id": "F3-J-02", "nivel": "jefe", "enunciado": "3/4 − 2/5", "respuesta": "7/20"},
+    {"id": "F3-J-06", "nivel": "jefe", "enunciado": "¿Qué número va en el cuadro? 1/6 + □ = 3/4", "respuesta": "7/12"}
+  ],
+  "mensajes_error": {
+    "sumar_todo": "¡Ojo! Tu resultado es más chico que uno de los que sumaste. Primero parte en pedazos del mismo tamaño.",
+    "restar_todo": "Los denominadores no se restan: busca un tamaño común.",
+    "negativo": "Al quitar un pedazo de 2 enteros te debe quedar algo positivo.",
+    "olvidar_entero": "'Lo que queda' es el entero (1) menos lo que se usó."
+  }
+}
