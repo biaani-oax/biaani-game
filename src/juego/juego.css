@@ -70,3 +70,13 @@ select{color:var(--hueso);background:var(--carbon);font:inherit;padding:10px;bor
 .panel fieldset{border:1px solid var(--azul);border-radius:12px;margin:14px auto;min-width:0}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
 @media(max-width:590px){.dos{display:block}.panel label{justify-content:flex-start}.panel input[type=checkbox]{flex:none}}
+.aliado,.escudo,.plano,.pieza{display:none}
+.libre .aliado,.clase2 .escudo,.clase1 .plano,.con-pieza .pieza{display:inline}
+.aliado{color:var(--verde)}
+.escudo,.plano{fill:var(--azul);stroke:var(--hueso)}
+.pieza{color:var(--azul);stroke:var(--azul);stroke-width:4}
+.opciones{max-width:680px;grid-template-columns:repeat(3,1fr)}
+.opciones button{display:grid;place-items:center;gap:6px;font-size:17px;min-width:0}
+.opciones span{font-size:13px;color:var(--azul)}
+.opciones svg{max-height:140px;margin:0}
+@media(max-width:540px){.opciones{grid-template-columns:1fr}.opciones button{grid-template-columns:64px 1fr 1fr;font-size:14px}.opciones span{font-size:11px}}

@@ -12,7 +12,8 @@ function pantalla(nombre, titulo, cuerpo) {
   clearInterval(pulso);
   vista=nombre;
   raiz.dataset.vista=nombre;
-  raiz.className='';
+  raiz.className='clase'+(datos.bot?.clase ?? 0);
+  raiz.classList.toggle('con-pieza',Boolean(datos.equipo?.length));
   raiz.classList.toggle('quieto',!ajustes.animacion);
   raiz.style.setProperty('--selva',ajustes.ambiente/100);
   raiz.innerHTML=`<header><b>${texto(titulo)}</b><nav>${barra(nombre)}</nav></header>
@@ -128,16 +129,20 @@ async function resultado() {
   const libre=gana && r.nivel==='jefe' && !r.practica;
   if (!r.practica) {
     progreso.intentos.push({nivel:r.nivel,modo:'enfrentamiento',aciertos:r.aciertos,total:n,segundos:r.segundos,fecha:new Date().toISOString()});
-    if (libre) { progreso.subjefe_vencido=true; progreso.insignia=true; }
+    if (libre) {
+      progreso.subjefe_vencido=true;
+      progreso.insignia=true;
+      progreso.pieza=tema.pieza || {nombre:'Alas de '+tema.tema,tipo:'anatomía'};
+    }
     else if (gana && !progreso.niveles_superados.includes(r.nivel)) progreso.niveles_superados.push(r.nivel);
     await guardar();
   }
   audio.cambiar('mapa');
   audio.tono(gana?'victoria':'error');
   pantalla('resultado',tema.tema+' / Resultado',escena(r.practica?'Práctica · sin guardar':'Domador',
-    libre?'¡Cigarra liberada!':r.practica?'Fin de la práctica':gana?'¡Tramo superado!':'Puedes volver a intentarlo')+
+    libre?'¡Aliado liberado!':r.practica?'Fin de la práctica':gana?'¡Tramo superado!':'Puedes volver a intentarlo')+
     `<h2>${r.aciertos} de ${n} · ${Math.round(r.aciertos*100/n)} %</h2>
-    ${libre?'<p>✦ Insignia del Guardián · Maestro desbloqueado</p>':''}
+    ${libre?'<p>✦ Insignia del Guardián · Maestro desbloqueado<br>Tu nueva pieza está en Mi compañero.</p>':''}
     ${r.fallos.length?'<p>Para repasar · '+r.fallos.map(p=>texto(p.id)).join(' · ')+'</p>':''}
     <div class="acciones">${boton('repetir','Reintentar')}${r.fallos.length?boton('repasar','Practicar errores'):''}${boton('salir','Continuar','')}</div>`);
   if(libre) raiz.classList.add('libre');

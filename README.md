@@ -16,7 +16,7 @@ Este repositorio es el **espacio de trabajo compartido** entre Biaani (dueño), 
 |---|---|
 | Fase | **3. Construcción** (en curso) |
 | Siguiente fase | **4. Integración**, pendiente de aprobación |
-| Siguiente paso | Revisar la personalización y la ruta del mapa |
+| Siguiente paso | Comprobar la navegación y la vista en celular |
 | Tema del demo | F3 · Fracciones que sí se juntan (suma y resta de fracciones) |
 | Quién tiene el turno | ChatGPT |
 | Bloqueos | El demo dispone de la muestra. El contenido completo depende de la exportación a data/ |
@@ -153,6 +153,7 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Distingue las tres clases y equipa las alas de la cigarra.
 - 2026-12-21 · ChatGPT · Empaqueta el HTML portátil con lectura de main y reserva local.
 - 2026-12-21 · ChatGPT · Interpreta el motivo de la cigarra con Web Audio y transición al duelo.
 - 2026-12-21 · ChatGPT · Añade ajustes locales, filtros por grupo y registro de intentos.
