@@ -5,8 +5,48 @@ function adaptadorLocal() {
   // El empaquetador reemplaza este marcador con una instantánea de data/.
   const integrado = /* DATOS */ null;
 
+  let fuente='data/ · copia de trabajo';
+  // Un solo commit para todo el catálogo. No se envían respuestas ni progreso.
+  async function desdeGit() {
+    const control=new AbortController();
+    const corte=setTimeout(()=>control.abort(),4000);
+    const opciones={signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'};
+    try {
+      const repo='biaani-oax/biaani-game';
+      const api='https://api.github.com/repos/'+repo;
+      const referencia=await fetch(api+'/commits/main',opciones);
+      if (!referencia.ok) throw Error('No se encontró main');
+      const {sha}=await referencia.json();
+      if (!/^[a-f0-9]{40}$/.test(sha)) throw Error('Referencia inválida');
+      const r=await fetch(api+'/git/trees/'+sha+'?recursive=1',opciones);
+      if(!r.ok) throw Error('GitHub no disponible');
+      const {tree,truncated}=await r.json();
+      if(truncated) throw Error('Índice incompleto');
+      const rutas=new Map();
+      for (const {path,type} of tree) {
+        const m=/^data\/([a-zA-Z0-9_-]+)\/preguntas(-muestra)?\.json$/.exec(path);
+        if (type==='blob' && m && (!m[2] || !rutas.has(m[1]))) rutas.set(m[1],path);
+      }
+      if(!rutas.size) throw Error('Sin catálogo');
+      const datos=await Promise.all(Array.from(rutas, async ([id,ruta])=>{
+        const r=await fetch('https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+ruta,opciones);
+        if(!r.ok) throw Error('Descarga incompleta');
+        const t=await r.json();
+        if(t.tema!==id || !t.preguntas?.length) throw Error('Tema incompatible');
+        return t;
+      }));
+      fuente='GitHub · main · '+sha.slice(0,7);
+      return datos;
+    } finally { clearTimeout(corte); }
+  }
   async function archivos() {
-    if (integrado) return integrado;
+    if (integrado || location.protocol==='file:') {
+      try { return await desdeGit(); }
+      catch {
+        if(integrado) { fuente='Copia integrada · sin sincronizar'; return integrado; }
+        fuente='Archivos locales';
+      }
+    }
     if (location.protocol === 'file:') {
       const selector = document.createElement('input');
       selector.type = 'file';
@@ -57,24 +97,32 @@ function adaptadorLocal() {
   async function cargarTema(idTema) {
     if (!catalogo) {
       const datos = await archivos();
-      banco.clear();
-      if (!datos.length) throw Error('Faltan preguntas en data/.');
-      const ids = new Set();
-      catalogo = datos.map(t => {
-        if (!/^[\w-]+$/.test(t.tema || '') || ids.has(t.tema) || !t.preguntas?.length)
-          throw Error('Revisa los identificadores de tema y el catálogo.');
-        ids.add(t.tema);
-        const preguntas = t.preguntas.map(p => {
-          if (!p.id || banco.has(p.id) || !valor(p.respuesta) || typeof p.enunciado !== 'string')
-            throw Error('El catálogo requiere identificadores únicos y respuestas numéricas compatibles.');
-          banco.set(p.id, {p,t});
-          return {id:p.id, nivel:p.nivel, enunciado:p.enunciado, tipo:p.tipo || String(p.nivel)};
+      function validar(datos) {
+        banco.clear();
+        if (!datos.length) throw Error('Faltan preguntas en data/.');
+        const ids = new Set();
+        return datos.map(t => {
+          if (!/^[\w-]+$/.test(t.tema || '') || t.tema in Object.prototype || ids.has(t.tema) || !t.preguntas?.length)
+            throw Error('Revisa los identificadores de tema y el catálogo.');
+          ids.add(t.tema);
+          const preguntas = t.preguntas.map(p => {
+            if (!p.id || banco.has(p.id) || !valor(p.respuesta) || typeof p.enunciado !== 'string')
+              throw Error('El catálogo requiere identificadores únicos y respuestas numéricas compatibles.');
+            banco.set(p.id, {p,t});
+            return {id:p.id, nivel:p.nivel, enunciado:p.enunciado, tipo:p.tipo || String(p.nivel)};
+          });
+          return {tema:t.tema, titulo:t.titulo, preguntas, subjefe:t.subjefe, area:t.area};
         });
-        return {tema:t.tema, titulo:t.titulo, preguntas, subjefe:t.subjefe, area:t.area};
-      });
+      }
+      try { catalogo=validar(datos); }
+      catch (e) {
+        if (!integrado || datos===integrado) throw e;
+        fuente='Copia integrada · catálogo remoto incompatible';
+        catalogo=validar(integrado);
+      }
     }
     const tema = idTema ? catalogo.find(t => t.tema === idTema) : catalogo[0];
-    return {...tema, disponibles:catalogo.map(t => t.tema)};
+    return {...tema, fuente, disponibles:catalogo.map(t => t.tema)};
   }
 
   async function revisarRespuesta(id, texto, modo='entrenamiento') {
@@ -101,5 +149,27 @@ function adaptadorLocal() {
       catch { return {temporal:true}; }
     },
     async guardarProgreso(datos) { localStorage.setItem(clave,JSON.stringify(datos)); }
+  };
+}
+
+// Solo en Node, al preparar una copia estática. No escribe dentro de data/.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = function integrarDatos(codigo, ruta) {
+    const fs=require('node:fs'), path=require('node:path');
+    const temas=[];
+    for (const dir of fs.readdirSync(ruta,{withFileTypes:true})) {
+      if (!dir.isDirectory() || !/^[\w-]+$/.test(dir.name)) continue;
+      for (const nombre of ['preguntas.json','preguntas-muestra.json']) {
+        const archivo=path.join(ruta,dir.name,nombre);
+        if (!fs.existsSync(archivo) || !fs.lstatSync(archivo).isFile()) continue;
+        const t=JSON.parse(fs.readFileSync(archivo,'utf8'));
+        if (t.tema!==dir.name || !t.preguntas?.length) throw Error('Revisa '+archivo);
+        temas.push(t);
+        break;
+      }
+    }
+    if (!temas.length) throw Error('No hay temas en data/.');
+    return codigo.split('// Solo en Node,')[0].replace('/* DATOS */ null',
+      ()=>JSON.stringify(temas).replaceAll('<','\\u003c'));
   };
 }

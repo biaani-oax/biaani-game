@@ -20,7 +20,7 @@ function panel() {
         ${ajustes.excluidas.includes(p.id)?'':'checked'}><span><b>${texto(p.id)}</b> · ${texto(p.enunciado)}</span></label>`).join('')}</fieldset>`;
   }).join('');
   pantalla('panel','Biaani / Panel local',`
-    <h1>Configurar demo</h1><p>Los cambios se aplican en este navegador. Las guías permanecen intactas.</p>
+    <h1>Configurar demo</h1><p>${texto(tema.fuente)} · ${tema.disponibles.length} tema(s). Recarga para actualizar. Los ajustes son locales.</p>
     <form class="panel"><details open><summary>Rondas y dificultad</summary>
     <div class="acciones">${boton('perfil:0','Sin prisa')}${boton('perfil:1','Normal')}${boton('perfil:2','Reto')}</div>
     <div class="dos">${['cantidad','meta','inicio','fin'].map(numero).join('')}${['reloj','ensayo','pistas'].map(casilla).join('')}</div></details>

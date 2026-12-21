@@ -25,6 +25,8 @@ src/juego/
 
 ## Probar
 
+Consulta [la guía del demo](../../docs/demo/uso.md) para abrir la copia portátil o usar el catálogo de GitHub.
+
 ```bash
 # desde la raíz del repo
 python3 -m http.server 8000
@@ -33,4 +35,4 @@ python3 -m http.server 8000
 
 > Nota para el doble clic: los navegadores no dejan leer un `.json` con `fetch` desde `file://`. Con el servidor de arriba sí funciona. Para que también abra con doble clic, `adaptador-local.js` puede cargar las preguntas desde un `.js` generado a partir del JSON. ChatGPT propone la forma en la Fase 1; el JSON de `data/` sigue siendo la fuente.
 
-Hoy está vacía: se llena a partir de la Fase 2.
+La conexión con el servicio oficial queda para la fase 4.
