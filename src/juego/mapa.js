@@ -10,6 +10,7 @@ function volver() {
   if(vista==='juego' && !confirm('¿Salir? Este intento quedará sin registrar.')) return;
   audio.cambiar('mapa');
   if(vista==='panel') return portada();
+  if(['juego','resultado'].includes(vista) && ronda?.ensayo) return portada();
   if(['juego','resultado','maestro'].includes(vista)) return ruta();
   if(['ruta','equipo'].includes(vista)) return datos.bot?mapa():portada();
   portada();
@@ -31,17 +32,23 @@ function compañero() {
       <span>${['Observación','Planificación','Atención'][i]}</span></button>`).join('')+
     '</div><label class="acciones">Identidad <select id="identidad">'+generos.map((g,i)=>'<option value="'+i+'">'+g+'</option>').join('')+'</select>');
   $('#identidad').value=datos.bot?.identidad ?? 0;
+  $('.opciones').before($('#identidad').parentElement);
 }
 function mapa() {
   const lista=tema.disponibles;
   const libres=lista.filter(id=>datos.temas[id]?.subjefe_vencido).length;
-  const vecinos=Math.max(0,6-lista.length);
+  const vecinos=Math.max(0,7-lista.length);
+  const niebla=Array.from({length:vecinos},(_,i)=>boton('',libres && i<2?'◇':'☁','niebla',true));
+  const casillas=lista.map(id=>boton('tema:'+id,(datos.temas[id]?.subjefe_vencido?'✦ ':'')+id,'isla'));
+  const actual=casillas.splice(lista.indexOf(tema.tema),1)[0];
+  const resto=[...casillas,...niebla];
+  resto.splice(3,0,actual);
   pantalla('mapa','Biaani / Mapa',
     '<div class="cabecera"><small>Campamento base</small><h1>'+texto(tema.area || areas[0])+'</h1></div>'+
-    '<div class="mapa">'+lista.map(id=>boton('tema:'+id,(datos.temas[id]?.subjefe_vencido?'✦ ':'')+id,'isla')).join('')+
-    Array.from({length:vecinos},(_,i)=>boton('',libres && i<2?'◇':'☁','niebla',true)).join('')+'</div>'+
+    '<div class="mapa"><div class="panal">'+resto.join('')+'</div></div>'+
+    '<h2>'+texto(tema.titulo)+'</h2>'+
     '<p>'+libres+' / '+lista.length+' liberados · '+(vecinos?'Las casillas sin guía están reservadas.':'Elige un tema.')+'</p>'+
-    '<div class="acciones">'+boton('equipo','Mi compañero')+boton('tema:'+tema.tema,'Abrir '+tema.tema+' →','')+'</div>');
+    '<div class="acciones">'+boton('equipo','Mi compañero')+boton('abrir','Abrir '+tema.tema+' →','')+'</div>');
 }
 function ruta() {
   const niveles=[0,1,2,'jefe'];
@@ -83,7 +90,7 @@ function maestro() {
   raiz.classList.add('libre');
 }
 Object.assign(acciones,{
-  jugar:()=>datos.bot?mapa():compañero(), cambiar:compañero, equipo, maestro,
+  abrir:ruta, jugar:()=>datos.bot?mapa():compañero(), cambiar:compañero, equipo, maestro,
   async clase(i) {
     datos.bot={clase:Number(i),identidad:Number($('#identidad').value)};
     await guardar(); mapa();
