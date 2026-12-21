@@ -14,11 +14,11 @@ Este repositorio es el **espacio de trabajo compartido** entre Biaani (dueño), 
 
 | Campo | Valor |
 |---|---|
-| Fase | **3. Construcción** (en curso) |
+| Fase | **3. Construcción** (demo local en revisión) |
 | Siguiente fase | **4. Integración**, pendiente de aprobación |
-| Siguiente paso | Comprobar la navegación y la vista en celular |
+| Siguiente paso | Probar el demo local y revisar las entregas en orden |
 | Tema del demo | F3 · Fracciones que sí se juntan (suma y resta de fracciones) |
-| Quién tiene el turno | ChatGPT |
+| Quién tiene el turno | Biaani |
 | Bloqueos | El demo dispone de la muestra. El contenido completo depende de la exportación a data/ |
 
 ### Fases del demo
@@ -37,7 +37,7 @@ flowchart LR
 | 0. Repositorio | Claude | Estructura, reglas, diseño, contrato | ✅ Terminada |
 | 1. Concepto | ChatGPT + Biaani | `docs/demo/concepto.md`: ciclo de juego en 5 a 8 pasos y lista de pantallas | ✅ Aprobada |
 | 2. Estilo | ChatGPT + Biaani | 3 direcciones visuales en texto; luego 1 pantalla estática en `src/juego/` (máx. 150 líneas) | ✅ Aprobada |
-| 3. Construcción | ChatGPT | Una pantalla o mecánica por PR, empezando por el duelo contra el sub-jefe | ⏳ En curso |
+| 3. Construcción | ChatGPT | Una pantalla o mecánica por PR, empezando por el duelo contra el sub-jefe | ⏳ En revisión |
 | 4. Integración | Claude + Biaani | Servicio de revisión, herramienta LTI, despliegue | ⬜ |
 
 ## Estructura
@@ -153,6 +153,7 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Centra el tema activo en el mapa y separa el ensayo de la ruta.
 - 2026-12-21 · ChatGPT · Distingue las tres clases y equipa las alas de la cigarra.
 - 2026-12-21 · ChatGPT · Empaqueta el HTML portátil con lectura de main y reserva local.
 - 2026-12-21 · ChatGPT · Interpreta el motivo de la cigarra con Web Audio y transición al duelo.

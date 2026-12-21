@@ -49,7 +49,6 @@ input{font-size:17px;padding:12px;min-width:0;width:155px;color:var(--hueso)}
 main[data-vista="portada"] h1{font-size:clamp(45px,7vw,72px);letter-spacing:-.07em;line-height:1.1}
 .nota,.fila span{font-size:13px;opacity:.8}
 .cabecera{margin:25px 0 15px}
-.mapa{max-width:610px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:22px 5%;background:radial-gradient(ellipse,color-mix(in srgb,var(--azul) 16%,transparent),transparent 68%),radial-gradient(color-mix(in srgb,var(--azul) 24%,transparent) 1px,transparent 1px) center/19px 19px}
 .mapa button{aspect-ratio:1.1;clip-path:polygon(50% 0,98% 25%,98% 75%,50% 100%,2% 75%,2% 25%);font-size:clamp(16px,3vw,28px);padding:0;color:var(--carbon)}
 .mapa .isla{background:var(--verde);overflow-wrap:anywhere}
 .mapa .niebla{background:color-mix(in srgb,var(--azul) 35%,var(--carbon));color:var(--hueso)}
@@ -80,3 +79,12 @@ select{color:var(--hueso);background:var(--carbon);font:inherit;padding:10px;bor
 .opciones span{font-size:13px;color:var(--azul)}
 .opciones svg{max-height:140px;margin:0}
 @media(max-width:540px){.opciones{grid-template-columns:1fr}.opciones button{grid-template-columns:64px 1fr 1fr;font-size:14px}.opciones span{font-size:11px}}
+.mapa{display:grid;place-items:center;padding:16px 0;background:radial-gradient(ellipse,color-mix(in srgb,var(--azul) 18%,transparent),transparent 67%),radial-gradient(color-mix(in srgb,var(--azul) 23%,transparent) 1px,transparent 1px) center/19px 19px}
+.panal{width:min(94%,414px);display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.panal button{grid-column:span 2;aspect-ratio:.94;background-image:repeating-linear-gradient(0deg,transparent 0 4px,color-mix(in srgb,var(--carbon) 8%,transparent) 4px 5px)}
+.panal button:nth-child(1),.panal button:nth-child(6){grid-column:2/span 2}
+.panal button:nth-child(-n+5){margin-bottom:-23%}
+.panal button:nth-child(4){background-color:var(--verde)}
+.panal .isla:not(:nth-child(4)){background-color:var(--azul)}
+.panal .isla:focus-visible{background-color:var(--hueso)}
+@media(max-height:700px){.panal{max-width:282px}}

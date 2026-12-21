@@ -68,7 +68,7 @@ function preguntar() {
     <label class="${p.enunciado.length>26?'largo':''}" for="respuesta" aria-label="${texto(p.enunciado)}">${formula(p.enunciado)}</label>
     <input id="respuesta" required maxlength="60" placeholder="— / —" autocomplete="off" aria-label="Respuesta">
     <button>Comprobar →</button></section></form><div id="aviso" role="status"></div>`);
-  if (progreso.subjefe_vencido && r.practica) raiz.classList.add('libre');
+  if (progreso.subjefe_vencido && r.practica && !r.ensayo) raiz.classList.add('libre');
   const inicio=performance.now();
   let ocupado=false;
   async function enviar() {
@@ -107,7 +107,7 @@ function preguntar() {
       $('aside').style.setProperty('--tiempo',100*queda/limite+'%');
       if (!queda) enviar();
     }
-    if (ajustes.infeccion && jefe && (!progreso.subjefe_vencido || !r.practica) && (r.i>=Math.ceil(n*.6) || (r.reloj && queda<limite*.2) || r.fallos.length>=Math.max(1,n-Math.ceil(n*ajustes.meta/100))))
+    if (ajustes.infeccion && jefe && (!progreso.subjefe_vencido || !r.practica || r.ensayo) && (r.i>=Math.ceil(n*.6) || (r.reloj && queda<limite*.2) || r.fallos.length>n-Math.ceil(n*ajustes.meta/100)))
       raiz.classList.add('final');
   }
   $('form').onsubmit=e=>{e.preventDefault();enviar();};

@@ -33,6 +33,6 @@ python3 -m http.server 8000
 # abre http://localhost:8000/src/juego/
 ```
 
-> Nota para el doble clic: los navegadores no dejan leer un `.json` con `fetch` desde `file://`. Con el servidor de arriba sí funciona. Para que también abra con doble clic, `adaptador-local.js` puede cargar las preguntas desde un `.js` generado a partir del JSON. ChatGPT propone la forma en la Fase 1; el JSON de `data/` sigue siendo la fuente.
+> Para abrir sin conexión y sin seleccionar archivos, utiliza el HTML portátil generado desde data/. El índice de desarrollo abierto por doble clic también admite seleccionar los JSON si GitHub no responde.
 
 La conexión con el servicio oficial queda para la fase 4.
