@@ -45,3 +45,16 @@ input{font-size:17px;padding:12px;min-width:0;width:155px;color:var(--hueso)}
  small,footer{letter-spacing:.04em}svg{max-height:26svh}
 }
 @media(max-height:550px){svg{max-height:22svh}article{padding:5px 0}h1{font-size:19px}p{margin:6px auto}section{padding:8px}}
+.portada h1, .grande{font-size:clamp(44px,7vw,78px)}
+main[data-vista="portada"] h1{font-size:clamp(45px,7vw,72px);letter-spacing:-.07em;line-height:1.1}
+.nota,.fila span{font-size:13px;opacity:.8}
+.cabecera{margin:25px 0 15px}
+.mapa{max-width:610px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:22px 5%;background:radial-gradient(ellipse,color-mix(in srgb,var(--azul) 16%,transparent),transparent 68%),radial-gradient(color-mix(in srgb,var(--azul) 24%,transparent) 1px,transparent 1px) center/19px 19px}
+.mapa button{aspect-ratio:1.1;clip-path:polygon(50% 0,98% 25%,98% 75%,50% 100%,2% 75%,2% 25%);font-size:clamp(16px,3vw,28px);padding:0;color:var(--carbon)}
+.mapa .isla{background:var(--verde);overflow-wrap:anywhere}
+.mapa .niebla{background:color-mix(in srgb,var(--azul) 35%,var(--carbon));color:var(--hueso)}
+.fila{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid color-mix(in srgb,var(--azul) 32%,transparent)}
+.fila h3{margin:4px 0}.fila+.acciones{margin-top:15px}
+.opciones{display:grid;gap:14px;margin:26px auto;max-width:420px}
+select{color:var(--hueso);background:var(--carbon);font:inherit;padding:10px;border-radius:9px}
+@media(max-width:540px){.fila nav{flex-direction:column;align-items:stretch}.fila h3{font-size:15px}.fila button{font-size:14px;padding:9px 14px}}
