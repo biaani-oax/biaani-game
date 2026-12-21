@@ -5,7 +5,7 @@ const $ = selector => raiz.querySelector(selector);
 const texto = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const boton = (accion, nombre, clase='aux', cerrado=false) =>
   `<button type="button" class="${clase}" data-ir="${texto(accion)}" ${cerrado?'disabled':''}>${texto(nombre)}</button>`;
-const base = {inicio:60, fin:45, cantidad:5, meta:80, reloj:true, excluidas:[], musica:28, efectos:48, sonido:true};
+const base = {inicio:60, fin:45, cantidad:5, meta:80, reloj:true, excluidas:[], musica:28, efectos:48, sonido:true, ambiente:27, animacion:true, infeccion:true, pistas:true, ensayo:true};
 let tema, datos, progreso, ajustes, ronda, pulso, temporal=false, vista;
 const acciones = {};
 const audio = {cambiar(){}, tono(){}, iniciar(){}};
@@ -14,6 +14,8 @@ function pantalla(nombre, titulo, cuerpo) {
   vista=nombre;
   raiz.dataset.vista=nombre;
   raiz.className='';
+  raiz.classList.toggle('quieto',!ajustes.animacion);
+  raiz.style.setProperty('--selva',ajustes.ambiente/100);
   raiz.innerHTML=`<header><b>${texto(titulo)}</b><nav>${barra(nombre)}</nav></header>
     ${temporal?'<p>Sesión temporal. Este navegador no permite guardar.</p>':''}${cuerpo}`;
   window.scrollTo(0,0);
@@ -40,10 +42,10 @@ function seleccionar(lista,n) {
   }
   return seleccion;
 }
-function empezar(nivel='jefe', practica=false, errores=null) {
+function empezar(nivel='jefe', practica=false, errores=null, ensayo=false) {
   const preguntas=seleccionar(errores || disponibles(nivel), errores?.length || ajustes.cantidad);
   if (!preguntas.length) return alert('Activa preguntas en el panel antes de empezar.');
-  ronda={nivel,practica,preguntas,i:0,aciertos:0,segundos:[],fallos:[],reloj:nivel==='jefe' && !practica && ajustes.reloj};
+  ronda={nivel,practica,ensayo,preguntas,i:0,aciertos:0,segundos:[],fallos:[],reloj:nivel==='jefe' && (!practica || ensayo) && ajustes.reloj};
   audio.cambiar(nivel==='jefe'?'duelo':'mapa');
   preguntar();
 }
@@ -59,7 +61,7 @@ function preguntar() {
   const r=ronda, n=r.preguntas.length, p=r.preguntas[r.i];
   const limite=Math.round(ajustes.inicio+(ajustes.fin-ajustes.inicio)*r.i/Math.max(1,n-1));
   const jefe=r.nivel==='jefe';
-  pantalla('juego',tema.tema+' / '+(r.practica?'Aprendiz':'Domador'),
+  pantalla('juego',tema.tema+' / '+(r.ensayo?'Ensayo':r.practica?'Aprendiz':'Domador'),
     escena(jefe?'Subjefe · '+tema.tema:'Tramo '+r.nivel, jefe?guardian():tema.titulo)+
     `<footer><span>Pregunta ${r.i+1} / ${n}</span><b>✓ ${r.aciertos}</b><strong id="reloj">${r.reloj?'':'Sin reloj'}</strong></footer>
     <aside ${r.reloj?'':'hidden'}></aside><form><section>
@@ -105,7 +107,7 @@ function preguntar() {
       $('aside').style.setProperty('--tiempo',100*queda/limite+'%');
       if (!queda) enviar();
     }
-    if (jefe && !progreso.subjefe_vencido && (r.i>=Math.ceil(n*.6) || (r.reloj && queda<limite*.2) || r.fallos.length>=Math.max(1,n-Math.ceil(n*ajustes.meta/100))))
+    if (ajustes.infeccion && jefe && (!progreso.subjefe_vencido || !r.practica) && (r.i>=Math.ceil(n*.6) || (r.reloj && queda<limite*.2) || r.fallos.length>=Math.max(1,n-Math.ceil(n*ajustes.meta/100))))
       raiz.classList.add('final');
   }
   $('form').onsubmit=e=>{e.preventDefault();enviar();};
@@ -114,14 +116,14 @@ function preguntar() {
   if(matchMedia('(pointer:fine)').matches) $('input').focus();
 }
 function tiras(pista) {
-  if (pista?.tipo!=='tiras') return '';
+  if (!ajustes.pistas || pista?.tipo!=='tiras') return '';
   return pista.fracciones.map(f=>{
     const [num,den]=f.split('/').map(Number);
     if (!Number.isInteger(den) || den<1 || den>48 || num>den) return '';
     return `<div class="tira">${texto(f)}<i>${Array.from({length:den},(_,j)=>'<em class="'+(j<num?'lleno':'')+'"></em>').join('')}</i></div>`;
   }).join('');
 }
-function guardian(){return tema.subjefe || (tema.tema==='F3'?'El Guardián de las Tiras':'Guardián de '+tema.titulo);}
+function guardian(){return ajustes.nombres?.[tema.tema] || tema.subjefe || (tema.tema==='F3'?'El Guardián de las Tiras':'Guardián de '+tema.titulo);}
 async function resultado() {
   const r=ronda, n=r.preguntas.length, gana=r.aciertos*100>=ajustes.meta*n;
   const libre=gana && r.nivel==='jefe' && !r.practica;
@@ -143,7 +145,7 @@ async function resultado() {
 }
 Object.assign(acciones,{
   siguiente:()=>++ronda.i===ronda.preguntas.length?resultado():preguntar(),
-  repetir:()=>empezar(ronda.nivel,ronda.practica),
+  repetir:()=>empezar(ronda.nivel,ronda.practica,null,ronda.ensayo),
   repasar:()=>empezar(ronda.nivel,true,ronda.fallos),
   salir:()=>volver()
 });
