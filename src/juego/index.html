@@ -11,7 +11,7 @@ header,footer,section{display:flex;align-items:center;justify-content:space-betw
 header,small,footer{font: bold 12px 'Space Mono','DejaVu Sans Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
 header{padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--azul) 42%,transparent)}
 b,small{color:var(--verde)} strong{color:var(--naranja)}
-article{background:radial-gradient(ellipse,color-mix(in srgb,var(--azul) 14%,transparent),transparent 70%);isolation:isolate;position:relative;padding:24px 0 12px}
+article{background:radial-gradient(ellipse,color-mix(in srgb,var(--azul) 9%,transparent),transparent 70%);isolation:isolate;position:relative;padding:24px 0 12px}
 article:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,var(--carbon) 4px);opacity:.34;pointer-events:none}
 h1{font-size:clamp(22px,4vw,34px);margin:6px 0;letter-spacing:-.035em}
 svg{width:100%;max-height:40svh;display:block;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
@@ -29,7 +29,7 @@ button{background:var(--naranja);color:var(--carbon);border:0;padding-inline:24p
 .ultimo,:target .inicio{display:none}
 :target .ultimo{display:inline}
 :target .azul{color:var(--naranja)}
-:target .azul:not(.brillo),:target .bot:not(.brillo),:target use.hongo{opacity:.27}
+.azul:not(.brillo),.bot:not(.brillo),use.hongo{opacity:.27}
 :target .azul.brillo{filter:drop-shadow(0 0 3px currentColor);opacity:.82}
 :target #colonia{opacity:.52}
 :target aside{background-size:16% 100%;background-repeat:no-repeat}

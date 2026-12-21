@@ -24,3 +24,4 @@ Para agregar: copia una fila, siguiente número, fecha, quién decidió (siempre
 | D-16 | 2026-12-21 | Más brillo, cigarra con detalle biológico e infección visible desde el inicio, vegetación y esporas | ✅ | Biaani · revisión de PHOSPHOR |
 | D-17 | 2026-12-21 | Conservar la cigarra y dar al bot expresiones y extremidades en una selva bioluminiscente abundante en ambos estados | ✅ | Biaani · revisión de PHOSPHOR |
 | D-18 | 2026-12-21 | Reducir la saturación visual de la recta final y conservar el inicio | ✅ | Biaani · revisión de PHOSPHOR |
+| D-19 | 2026-12-21 | Aplicar al inicio la transparencia del entorno de la recta final | ✅ | Biaani · revisión de PHOSPHOR |
