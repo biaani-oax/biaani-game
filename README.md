@@ -12,11 +12,11 @@ Este repositorio es el **espacio de trabajo compartido** entre Biaani (dueño), 
 
 | Campo | Valor |
 |---|---|
-| Fase | **0. Preparación del repositorio** (terminada) |
-| Siguiente fase | **1. Concepto del demo F3**, con ChatGPT, solo texto |
-| Siguiente paso | ChatGPT lee `AGENTS.md` y `docs/`, y hace sus primeras 3 preguntas a Biaani |
+| Fase | **1. Concepto del demo F3** (en revisión) |
+| Siguiente fase | **2. Estilo**, pendiente de aprobación |
+| Siguiente paso | Revisar el [concepto F3](docs/demo/concepto.md) y decidir si se aprueba |
 | Tema del demo | F3 · Fracciones que sí se juntan (suma y resta de fracciones) |
-| Quién tiene el turno | ChatGPT (front-end del juego) |
+| Quién tiene el turno | Biaani |
 | Bloqueos | La guía F3 aún no está en el repositorio de guías (ver *Pendientes*) |
 
 ### Fases del demo
@@ -33,7 +33,7 @@ flowchart LR
 | Fase | Quién | Entregable | Estado |
 |---|---|---|---|
 | 0. Repositorio | Claude | Estructura, reglas, diseño, contrato | ✅ Terminada |
-| 1. Concepto | ChatGPT + Biaani | `docs/demo/concepto.md`: ciclo de juego en 5 a 8 pasos y lista de pantallas | ⏳ Siguiente |
+| 1. Concepto | ChatGPT + Biaani | `docs/demo/concepto.md`: ciclo de juego en 5 a 8 pasos y lista de pantallas | ⏳ En revisión |
 | 2. Estilo | ChatGPT + Biaani | 3 direcciones visuales en texto; luego 1 pantalla estática en `src/juego/` (máx. 150 líneas) | ⬜ |
 | 3. Construcción | ChatGPT | Una pantalla o mecánica por PR, empezando por el duelo contra el sub-jefe | ⬜ |
 | 4. Integración | Claude + Biaani | Servicio de revisión, herramienta LTI, despliegue | ⬜ |
@@ -151,4 +151,5 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Propone el ciclo F3, la liberación de la cigarra y su papel como guía de Maestro.
 - 2026-12-19 · Claude · Primer commit: estructura, `AGENTS.md`, diseño, arquitectura, contrato del adaptador, plan de integración con Moodle, muestra F3 de 10 preguntas y submódulos `moodle`, `moodle-server` y `biaani-infra`.
