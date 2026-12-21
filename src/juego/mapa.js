@@ -21,9 +21,16 @@ function portada() {
     '<div class="acciones">'+boton('jugar',datos.bot?'Continuar →':'Jugar →','')+(ajustes.ensayo?boton('probar','Probar duelo'):'')+'</div><p class="nota">Demo local · La práctica no modifica tu avance.</p>');
 }
 function compañero() {
+  const dibujo=document.querySelector('#escena').content.querySelector('#robot').cloneNode(true);
+  dibujo.removeAttribute('transform');
+  dibujo.removeAttribute('id');
+  dibujo.querySelector('.pieza').remove();
   pantalla('compañero','Biaani / Compañero','<h1>Elige a tu aliado</h1><p>Podrás personalizarlo después.</p>'+
-    '<div class="opciones">'+clases.map((c,i)=>boton('clase:'+i,c+' · '+['Observación','Planificación','Atención'][i],datos.bot?.clase===i?'':'aux')).join('')+
+    '<div class="opciones">'+clases.map((c,i)=>`<button class="aux clase${i}" data-ir="clase:${i}">
+      <svg aria-hidden="true" viewBox="-70 -60 140 120">${dibujo.outerHTML}</svg>${c}
+      <span>${['Observación','Planificación','Atención'][i]}</span></button>`).join('')+
     '</div><label class="acciones">Identidad <select id="identidad">'+generos.map((g,i)=>'<option value="'+i+'">'+g+'</option>').join('')+'</select>');
+  $('#identidad').value=datos.bot?.identidad ?? 0;
 }
 function mapa() {
   const lista=tema.disponibles;
@@ -55,13 +62,15 @@ function ruta() {
     '<p>Aprendiz es práctica libre. En Domador avanza con '+ajustes.meta+' % de aciertos.</p>'+
     filas+'<div class="acciones">'+boton('maestro',libre?'✦ Maestro · Entrar':'Maestro · Libera al subjefe','aux',!libre)+'</div>');
 }
+function esModulo(k) {return datos.temas[k]?.pieza?.tipo==='modulo';}
 function equipo() {
   const piezas=Object.keys(datos.temas).filter(k=>datos.temas[k].subjefe_vencido);
   const activos=datos.equipo||[];
+  const modulos=activos.filter(esModulo).length;
   pantalla('equipo','Campamento / Equipo',escena(generos[datos.bot.identidad],clases[datos.bot.clase])+
-    '<small>'+activos.length+' / 6 piezas · 4 anatómicas y 2 módulos</small>'+
+    '<small>'+(activos.length-modulos)+' / 4 anatómicas · '+modulos+' / 2 módulos</small>'+
     '<p>'+(piezas.length?'Insignias y piezas de los aliados liberados':'Libera a tu primer aliado para obtener una pieza.')+'</p>'+
-    '<div class="acciones">'+piezas.map(k=>boton('pieza:'+k,(activos.includes(k)?'✓ Equipada':'Equipar')+' · '+k)).join('')+
+    '<div class="acciones">'+piezas.map(k=>boton('pieza:'+k,(activos.includes(k)?'✓ Equipada':'Equipar')+' · '+(datos.temas[k].pieza?.nombre || k))).join('')+
     boton('cambiar','Cambiar compañero')+'</div>');
   raiz.classList.add('libre');
 }
@@ -82,7 +91,7 @@ Object.assign(acciones,{
   async pieza(k) {
     const a=datos.equipo??=[];
     if(a.includes(k)) a.splice(a.indexOf(k),1);
-    else if(a.length<6) a.push(k);
+    else if(a.filter(id=>esModulo(id)===esModulo(k)).length<(esModulo(k)?2:4)) a.push(k);
     else return alert('Retira una pieza antes de equipar otra.');
     await guardar(); equipo();
   },

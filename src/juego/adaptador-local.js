@@ -111,7 +111,7 @@ function adaptadorLocal() {
             banco.set(p.id, {p,t});
             return {id:p.id, nivel:p.nivel, enunciado:p.enunciado, tipo:p.tipo || String(p.nivel)};
           });
-          return {tema:t.tema, titulo:t.titulo, preguntas, subjefe:t.subjefe, area:t.area};
+          return {tema:t.tema, titulo:t.titulo, preguntas, subjefe:t.subjefe, area:t.area, pieza:t.pieza};
         });
       }
       try { catalogo=validar(datos); }
