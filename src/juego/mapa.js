@@ -18,7 +18,7 @@ function portada() {
   pantalla('portada','Biaani / Matemáticas',
     escena('Reino animal · PHOSPHOR','Biaani')+
     '<p>El micelio invade el campamento. Resuelve los retos de tu guía para liberar a los animales.</p>'+
-    '<div class="acciones">'+boton('jugar',datos.bot?'Continuar →':'Jugar →','')+boton('probar','Probar duelo')+'</div><p class="nota">Demo local · La práctica no modifica tu avance.</p>');
+    '<div class="acciones">'+boton('jugar',datos.bot?'Continuar →':'Jugar →','')+(ajustes.ensayo?boton('probar','Probar duelo'):'')+'</div><p class="nota">Demo local · La práctica no modifica tu avance.</p>');
 }
 function compañero() {
   pantalla('compañero','Biaani / Compañero','<h1>Elige a tu aliado</h1><p>Podrás personalizarlo después.</p>'+
@@ -87,7 +87,7 @@ Object.assign(acciones,{
     await guardar(); equipo();
   },
   async tema(id){elegir(await adaptador.cargarTema(id));ruta();},
-  probar:()=>empezar('jefe',true),
+  probar:()=>empezar('jefe',true,null,true),
   practica:i=>empezar([0,1,2,'jefe'][i],true),
   domador:i=>empezar([0,1,2,'jefe'][i]),
   avanzado:()=>empezar('maestro',true),

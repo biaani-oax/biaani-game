@@ -58,3 +58,15 @@ main[data-vista="portada"] h1{font-size:clamp(45px,7vw,72px);letter-spacing:-.07
 .opciones{display:grid;gap:14px;margin:26px auto;max-width:420px}
 select{color:var(--hueso);background:var(--carbon);font:inherit;padding:10px;border-radius:9px}
 @media(max-width:540px){.fila nav{flex-direction:column;align-items:stretch}.fila h3{font-size:15px}.fila button{font-size:14px;padding:9px 14px}}
+.quieto *{animation:none!important}
+.panel{text-align:left;max-width:720px;margin:auto}
+.panel details{padding:16px;margin:10px 0;border:1px solid color-mix(in srgb,var(--azul) 42%,transparent);border-radius:14px}
+.panel summary{cursor:pointer;color:var(--verde);font-size:16px}
+.panel .acciones{margin:18px auto}
+.panel label{padding:8px 0;line-height:1.4}
+.panel input[type=number]{width:82px;padding:8px;margin-left:auto}
+.panel input[type=checkbox]{accent-color:var(--verde);width:20px;height:20px;flex-shrink:0}
+.panel input[name=nombre]{flex:1}
+.panel fieldset{border:1px solid var(--azul);border-radius:12px;margin:14px auto;min-width:0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+@media(max-width:590px){.dos{display:block}.panel label{justify-content:flex-start}.panel input[type=checkbox]{flex:none}}
