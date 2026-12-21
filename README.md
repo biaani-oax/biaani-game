@@ -14,7 +14,7 @@ Este repositorio es el **espacio de trabajo compartido** entre Biaani (dueño), 
 |---|---|
 | Fase | **3. Construcción** (en curso) |
 | Siguiente fase | **4. Integración**, pendiente de aprobación |
-| Siguiente paso | Conectar el duelo al adaptador |
+| Siguiente paso | Conectar el mapa y el avance por tramos |
 | Tema del demo | F3 · Fracciones que sí se juntan (suma y resta de fracciones) |
 | Quién tiene el turno | ChatGPT |
 | Bloqueos | El demo dispone de la muestra. El contenido completo depende de la exportación a data/ |
@@ -151,6 +151,7 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Construye el duelo con reloj, revisión, tiras y reintentos.
 - 2026-12-21 · ChatGPT · Conecta el adaptador local al catálogo y revisa fracciones exactas.
 - 2026-12-21 · ChatGPT · Iguala la transparencia del fondo en ambos estados de PHOSPHOR.
 - 2026-12-21 · ChatGPT · Atenúa la vegetación y simplifica el micelio solo en la recta final.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F3 · El Guardián de las Tiras — Biaani</title>
+<title>Biaani · Reino animal</title>
 <style>
 :root{--carbon:#20201E;--hueso:#F4EBDC;--azul:#8393FF;--verde:#C7F000;--naranja:#FF7F53}
 *{box-sizing:border-box}
@@ -26,21 +26,19 @@ input{width:118px;text-align:center;background:transparent;border:1px solid var(
 input::placeholder{color:var(--hueso)}
 button{background:var(--naranja);color:var(--carbon);border:0;padding-inline:24px}
 @media(max-width:680px){section{flex-wrap:wrap;padding:16px}label{width:100%;justify-content:center}input,button{flex:1;min-width:0;padding:12px 6px}header,footer,small{font-size:10px}article{padding:24px 0}svg{margin:20px auto;width:100%;margin-left:0}}
-.ultimo,:target .inicio{display:none}
-:target .ultimo{display:inline}
-:target .azul{color:var(--naranja)}
+.ultimo,.final .inicio{display:none}
+.final .ultimo{display:inline}
+.final .azul{color:var(--naranja)}
 .azul:not(.brillo),.bot:not(.brillo),use.hongo{opacity:.27}
-:target .azul.brillo{filter:drop-shadow(0 0 3px currentColor);opacity:.82}
-:target #colonia{opacity:.52}
-:target aside{background-size:16% 100%;background-repeat:no-repeat}
-:target article{background:radial-gradient(ellipse,color-mix(in srgb,var(--naranja) 9%,transparent),transparent 72%)}
+.final .azul.brillo{filter:drop-shadow(0 0 3px currentColor);opacity:.82}
+.final #colonia{opacity:.52}
+.final aside{background-size:16% 100%;background-repeat:no-repeat}
+.final article{background:radial-gradient(ellipse,color-mix(in srgb,var(--naranja) 9%,transparent),transparent 72%)}
 @media(max-height:540px){main{padding:10px}article{padding:8px 0}svg{margin-block:0;max-height:33svh}section{padding:8px}aside{margin-bottom:8px}header{padding-bottom:6px}}
 </style>
-<main id="final">
-<header><b>F3 / Domador</b><span>Campamento base</span></header>
-<article>
-<small>Subjefe · Cigarra</small>
-<h1>El Guardián de las Tiras</h1>
+<link rel="stylesheet" href="juego.css">
+<main>Abriendo el campamento…</main>
+<template id="escena">
 <svg viewBox="-360 -160 720 340" role="img" aria-label="Cigarra parasitada y bot verde en una selva bioluminiscente" fill="none" stroke="currentColor">
 <defs>
 <g id="ala">
@@ -95,7 +93,7 @@ button{background:var(--naranja);color:var(--carbon);border:0;padding-inline:24p
 <path d="M-342-86v-34h34M308-120h34v34M342 89v34h-34M-342 89v34h34M-330 0h660" stroke-dasharray="6 4"/>
 <use href="#polvo"/><use href="#polvo" transform="scale(-1 1)"/>
 </g>
-<g class="brillo azul"><use href="#ala"/><use href="#ala" transform="scale(-1 1)"/></g>
+<g class="brillo azul alas"><use href="#ala"/><use href="#ala" transform="scale(-1 1)"/></g>
 <g class="brillo azul" fill="var(--carbon)">
 <use href="#patas" fill="none"/><use href="#patas" transform="scale(-1 1)" fill="none"/>
 <path d="M-30 5Q-35 74 0 109Q35 74 30 5ZM-39-27L-30 15 0 38 30 15 39-27Z"/>
@@ -140,11 +138,8 @@ button{background:var(--naranja);color:var(--carbon);border:0;padding-inline:24p
 <g class="ultimo"><path d="M-19 24Q-54 15-44-8T-19 24M19 24Q56 12 43-10T19 24"/>
 <g stroke="currentColor" stroke-width="4"><path d="M-18-12l11 4m14 0 11-4M-11-1v3M11-1v3"/><circle cy="9" r="3"/><path d="M29-46v10m0 7v1M40-38l4-6"/></g></g></g>
 </svg>
-</article>
-<footer><span>Pregunta <span class="inicio">01</span><span class="ultimo">05</span> / 05</span><strong>◷ <span class="inicio">42</span><span class="ultimo">05</span> s</strong></footer>
-<aside aria-hidden="true"></aside>
-<section aria-label="Vista estática de la zona de respuesta">
-<label for="respuesta"><b class="inicio">01</b><b class="ultimo">05</b> Resultado de tu guía</label>
-<input id="respuesta" disabled placeholder="— / —"><button disabled>Comprobar →</button>
-</section>
-</main></html>
+</template>
+<script src="adaptador-local.js"></script>
+<script src="adaptador.js"></script>
+<script src="juego.js"></script>
+</html>
