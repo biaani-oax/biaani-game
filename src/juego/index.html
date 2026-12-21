@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · El Guardián de las Tiras — Biaani</title>
+<style>
+:root{--carbon:#20201E;--hueso:#F4EBDC;--azul:#8393FF;--verde:#C7F000;--naranja:#FF7F53}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carbon);color:var(--hueso);font: bold 14px Nunito,Arial,sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(100%,940px);padding:clamp(14px,4vw,40px);text-align:center}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,small,footer{font: bold 12px 'Space Mono','DejaVu Sans Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
+header{padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--azul) 42%,transparent)}
+b,small{color:var(--verde)} strong{color:var(--naranja)}
+article{background:radial-gradient(ellipse,color-mix(in srgb,var(--azul) 9%,transparent),transparent 70%);isolation:isolate;position:relative;padding:24px 0 12px}
+article:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,var(--carbon) 4px);opacity:.34;pointer-events:none}
+h1{font-size:clamp(22px,4vw,34px);margin:6px 0;letter-spacing:-.035em}
+svg{width:100%;max-height:40svh;display:block;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.brillo{stroke:white;stroke-width:1.6;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px color-mix(in srgb,currentColor 68%,transparent))}
+.azul{color:var(--azul)}.hongo{color:var(--naranja)}.bot{color:var(--verde)}
+footer{margin-bottom:10px}
+aside{height:6px;background:linear-gradient(90deg,var(--naranja) 70%,transparent 70%);border-bottom:1px solid var(--naranja);margin-bottom:20px;mask:repeating-linear-gradient(90deg,black 0 1.7%,transparent 1.7% 2%)}
+section{border:1px solid var(--azul);border-radius:20px;padding:20px 28px;box-shadow:0 0 22px color-mix(in srgb,var(--azul) 12%,transparent) inset}
+label{display:flex;gap:12px;align-items:center}
+input,button{font:inherit;font-size:17px;border-radius:12px;padding:14px;opacity:1}
+input{width:118px;text-align:center;background:transparent;border:1px solid var(--hueso)}
+input::placeholder{color:var(--hueso)}
+button{background:var(--naranja);color:var(--carbon);border:0;padding-inline:24px}
+@media(max-width:680px){section{flex-wrap:wrap;padding:16px}label{width:100%;justify-content:center}input,button{flex:1;min-width:0;padding:12px 6px}header,footer,small{font-size:10px}article{padding:24px 0}svg{margin:20px auto;width:100%;margin-left:0}}
+.ultimo,:target .inicio{display:none}
+:target .ultimo{display:inline}
+:target .azul{color:var(--naranja)}
+.azul:not(.brillo),.bot:not(.brillo),use.hongo{opacity:.27}
+:target .azul.brillo{filter:drop-shadow(0 0 3px currentColor);opacity:.82}
+:target #colonia{opacity:.52}
+:target aside{background-size:16% 100%;background-repeat:no-repeat}
+:target article{background:radial-gradient(ellipse,color-mix(in srgb,var(--naranja) 9%,transparent),transparent 72%)}
+@media(max-height:540px){main{padding:10px}article{padding:8px 0}svg{margin-block:0;max-height:33svh}section{padding:8px}aside{margin-bottom:8px}header{padding-bottom:6px}}
+</style>
+<main id="final">
+<header><b>F3 / Domador</b><span>Campamento base</span></header>
+<article>
+<small>Subjefe · Cigarra</small>
+<h1>El Guardián de las Tiras</h1>
+<svg viewBox="-360 -160 720 340" role="img" aria-label="Cigarra parasitada y bot verde en una selva bioluminiscente" fill="none" stroke="currentColor">
+<defs>
+<g id="ala">
+<path fill="var(--azul)" fill-opacity=".11" d="M28 3Q127-126 237-95C279-52 161-3 28 3Z"/>
+<path d="M33 0L160-51 237-95M86-21L128-78 188-69 217-98M127-38L181-28 222-52 241-72M160-51L181-28M188-69L222-52M59-24L103-46M128-78L157-93"/>
+<path fill="var(--azul)" fill-opacity=".16" d="M30 5Q146-22 193 65C160 100 81 53 30 5Z"/>
+<path d="M30 5L116 34 193 65M89 25L132 11 151 48 141 75M116 34L99 57M151 48L175 40"/>
+<g stroke-width=".78" opacity=".85">
+<path d="M48-8Q153-14 245-78M60-14Q122-49 175-100M111-27L126-15M144-43L158-22M175-58L195-34M206-77L224-53M228-89L239-75M192-85L179-99M164-72L146-87"/>
+<path d="M55 16Q106 55 174 71M78 32L74 17 108 5M124 59L137 42 118 6M159 66L169 55 161 27M96 52L109 47"/>
+</g>
+<path stroke-width="4" d="M68-39Q150-117 230-96M75 43Q152 93 186 70"/>
+</g>
+<g id="patas"><path d="M20-16L56-38 71-77 84-85M23 15L70 31 95 84 115 92M20 30L48 71 49 112 62 124"/></g>
+<g id="seta" fill="var(--carbon)">
+<path d="M-5 0Q3-22-6-37H5Q13-12 5 0M-29-35Q-3-81 28-38Q34-26-29-35Z" fill="var(--naranja)" fill-opacity=".48"/>
+<path d="M-23-35L-5-39 22-36M-1-52L5-49M-12-46L-15-43"/>
+</g>
+<g id="polvo" fill="currentColor"><circle cx="260" cy="26" r="2"/><circle cx="168" cy="-126" r="2"/><circle cx="75" cy="104" r="1"/><circle cx="222" cy="110" r="3"/><path d="M290-58h12m-6-6v12M132 112h10m-5-5v10"/></g>
+<g id="fronda" stroke-width="1.15">
+<path d="M0 0Q-5-73 35-113Q48-127 54-117Q57-107 48-108Q41-110 48-115"/>
+<path fill="currentColor" fill-opacity=".23" d="M1-15Q-22-21-26-51Q-3-38 1-15M3-29Q13-55 42-51Q25-31 3-29M5-45Q-12-52-12-81Q5-68 5-45M9-57Q23-76 48-70Q27-55 9-57M13-68Q2-85 8-103Q22-88 13-68M19-80Q33-96 51-90Q36-79 19-80M25-94Q20-108 30-123Q35-107 25-94"/>
+</g>
+<g id="borde">
+<use href="#fronda" transform="translate(292 170) rotate(-55) scale(.83)"/>
+<use href="#fronda" transform="translate(330 170) scale(.93)"/>
+<use href="#fronda" transform="translate(353 166) scale(-1.4 1.45)"/>
+<path d="M360 161Q222 135 135 169M355 146Q325 80 347 25M356 136Q292 122 273 64"/>
+</g>
+<g id="esporas"><path stroke-width="4.0" d="M344 -99h.01M-261 -53h.01M-289 -144h.01M120 135h.01M-251 20h.01M312 -107h.01M-331 -59h.01M250 34h.01M249 101h.01M-135 -124h.01M-208 -104h.01M323 102h.01"/><path stroke-width="1.6" d="M240 -64h.01M-311 -47h.01M292 -90h.01M-178 57h.01M-170 -109h.01M122 121h.01M337 -66h.01M-334 -113h.01M333 -128h.01M179 109h.01M-235 48h.01M-199 -100h.01M127 -100h.01M-336 120h.01M-135 57h.01M-343 84h.01M277 1h.01"/><path stroke-width="2.6" d="M-270 -98h.01M-135 143h.01M-122 143h.01M223 71h.01M-227 -124h.01M-186 -138h.01M-247 4h.01M153 -149h.01M245 90h.01M-344 -129h.01M107 -125h.01M-101 127h.01M-196 -141h.01"/><path stroke-width="5.2" d="M248 80h.01M-252 115h.01M316 21h.01M-218 147h.01M321 11h.01M-204 -108h.01M291 42h.01M-326 -90h.01M97 119h.01"/></g>
+<g id="selva">
+<g opacity=".65"><use href="#fronda" transform="translate(340 96) rotate(-24) scale(1.4)"/><use href="#fronda" transform="translate(153 172) rotate(25) scale(.77)"/><use href="#fronda" transform="translate(80 170) rotate(-42) scale(.54)"/></g>
+<g fill="currentColor" fill-opacity=".22"><path d="M360-153Q299-148 259-72Q315-70 360-153M341-146Q300-178 221-126Q289-103 341-146M350-121Q313-47 342 9Q369-75 350-121"/>
+<path d="M272-11Q260-43 273-69Q290-40 272-11M285-24Q278-62 313-79Q314-47 285-24M325-44Q300-23 321 19Q342-12 325-44"/></g>
+<path d="M356-150Q300-116 260-74M331-140L230-127M349-112L342-1M305-148Q274-81 294-48T300 7M330-140Q295-79 319-53"/>
+<g fill="var(--hueso)" stroke-width="2"><circle cx="300" cy="9" r="4"/><circle cx="319" cy="-51" r="3"/><circle cx="279" cy="-73" r="3"/></g></g>
+<g id="colonia"><use href="#seta" transform="translate(309 -55) rotate(168) scale(.95)"/>
+<use href="#seta" transform="translate(165 160) rotate(-12) scale(.88)"/>
+<path d="M171 150Q128 90 108 116T50 138M314-53Q276-109 220-111T145-133"/></g>
+</defs>
+<g class="azul" opacity=".29">
+<use href="#borde" transform="translate(0 -37)"/><use href="#borde" transform="translate(0 -15) scale(-1 1)"/>
+<use href="#fronda" transform="translate(-350 -153) rotate(155)"/><use href="#fronda" transform="translate(355 -152) rotate(200) scale(.82)"/>
+</g>
+<g class="azul" style="filter:drop-shadow(0 0 4px currentColor)"><use href="#selva"/><use href="#selva" transform="scale(-1 .96)"/></g>
+<g class="bot" opacity=".72" style="filter:drop-shadow(0 0 4px currentColor)">
+<use href="#borde"/><use href="#borde" transform="scale(-1 .94)"/>
+</g>
+<use href="#esporas" class="hongo" opacity=".8" style="filter:drop-shadow(0 0 3px currentColor)"/>
+<g class="azul" opacity=".32">
+<circle r="147" stroke-dasharray="1 7" stroke-width="5"/><circle r="129" stroke-dasharray="90 24 3 18"/>
+<path d="M-342-86v-34h34M308-120h34v34M342 89v34h-34M-342 89v34h34M-330 0h660" stroke-dasharray="6 4"/>
+<use href="#polvo"/><use href="#polvo" transform="scale(-1 1)"/>
+</g>
+<g class="brillo azul"><use href="#ala"/><use href="#ala" transform="scale(-1 1)"/></g>
+<g class="brillo azul" fill="var(--carbon)">
+<use href="#patas" fill="none"/><use href="#patas" transform="scale(-1 1)" fill="none"/>
+<path d="M-30 5Q-35 74 0 109Q35 74 30 5ZM-39-27L-30 15 0 38 30 15 39-27Z"/>
+<path d="M-29 26L0 46 29 26M-25 44L0 61 25 44M-20 61L0 76 20 61M-13 78L0 90 13 78"/>
+<path d="M-41-45L-23-62H23L41-45 26-19 0-9-26-19Z"/>
+</g>
+<g class="brillo azul" stroke-width="1">
+<g id="torax" fill="none">
+<path d="M15-53Q41-88 76-91M32-27Q36-9 18 1T0 26M27-16Q7-16 9 5Q32 12 30-6ZM25 22Q16 54 2 84M24 17Q55 52 39 94Q30 80 28 53"/>
+<path d="M48 71l10 6m-8 4 8 6m-8 5 8 5M60 124l9-3M95 84l13-1M67-69l9-2"/>
+</g><use href="#torax" transform="scale(-1 1)"/>
+</g>
+<g class="brillo hongo">
+<use href="#seta" transform="translate(0 -57) rotate(9) scale(1.55)"/>
+<use href="#seta" transform="translate(-14 -57) rotate(-35) scale(.86)"/>
+<use href="#seta" transform="translate(18 -55) rotate(51) scale(.69)"/>
+<path d="M2-64L-6-46 5-25-9 2 4 15 0 29M-6-46L-25-52M5-25L24-33M-9 2L-22-4-29-16M-22-4L-21 11"/>
+<g fill="currentColor"><circle cx="-36" cy="-40" r="12"/><circle cx="36" cy="-40" r="12"/><circle cx="-69" cy="-118" r="3"/><circle cx="57" cy="-126" r="2"/></g>
+<path stroke="var(--carbon)" stroke-width="5" d="M-35-44v9M35-44v9"/>
+</g>
+<g class="brillo hongo" fill="none">
+<path d="M-22-24Q-52-8-81-29T-138-30Q-162-16-183-31M-75-25Q-95-49-127-49M-111-34Q-131-14-152-16M22-31Q67-9 90-37T151-61M91-39Q99-62 128-70"/>
+<path d="M-8 1Q-31 13-16 37T-13 78M-19 31Q-53 18-69 42T-124 53M-68 41Q-81 24-100 28M-15 46L3 58 7 77"/>
+<use href="#seta" transform="translate(-94 -38) rotate(-40) scale(.49)"/>
+<use href="#seta" transform="translate(-118 -34) rotate(-71) scale(.28)"/>
+<use href="#seta" transform="translate(-26 31) rotate(-76) scale(.42)"/>
+<path stroke-width="1" d="M-6-117l-19-2m21 3-9 6m13-7 5 7m1-8 13 7m-4-7 17 6"/>
+<g fill="currentColor"><circle cx="-105" cy="-32" r="4"/><circle cx="-71" cy="42" r="3"/><circle cx="91" cy="-39" r="4"/><circle cx="101" cy="-46" r="2"/></g>
+</g>
+<g class="ultimo brillo hongo">
+<use href="#colonia"/><use href="#colonia" transform="scale(-1 .95)"/>
+<g id="raiz"><path d="M20-29L70-55 102-48 142-71 149-105 191-131M102-48L154-42 186-60 222-51 281-73 318-72M22 2L100 26 143 48 189 39 255 87 317 94M143 48L164 102 181 114 194 150"/>
+<path fill="var(--carbon)" d="M100-52Q145-97 188-57Q142-18 100-52Z"/><ellipse cx="144" cy="-56" rx="6" ry="16" fill="currentColor"/>
+</g><use href="#raiz" transform="scale(-1 1)"/>
+</g>
+<g class="brillo bot" transform="translate(-259 83) rotate(-8)" fill="var(--carbon)" stroke-width="2">
+<path d="M-18 20L-22 37Q-31 48-11 45L-5 32M15 21L20 34Q31 42 12 43L5 32M0-20Q-2-32-13-35"/>
+<rect x="-19" y="11" width="38" height="25" rx="11"/><path d="M-5 26H5" stroke="currentColor" stroke-width="4"/>
+<rect x="-33" y="-21" width="66" height="41" rx="17"/><circle cx="-14" cy="-36" r="5" fill="currentColor"/>
+<g class="inicio"><path d="M-18 24Q-43 7-42 25T-18 24M19 24Q49 22 43 4T19 24"/>
+<path stroke="currentColor" stroke-width="4" d="M-13-3q4-11 10 0M9-3q4-11 10 0M-3 6q6 7 12 0"/></g>
+<g class="ultimo"><path d="M-19 24Q-54 15-44-8T-19 24M19 24Q56 12 43-10T19 24"/>
+<g stroke="currentColor" stroke-width="4"><path d="M-18-12l11 4m14 0 11-4M-11-1v3M11-1v3"/><circle cy="9" r="3"/><path d="M29-46v10m0 7v1M40-38l4-6"/></g></g></g>
+</svg>
+</article>
+<footer><span>Pregunta <span class="inicio">01</span><span class="ultimo">05</span> / 05</span><strong>◷ <span class="inicio">42</span><span class="ultimo">05</span> s</strong></footer>
+<aside aria-hidden="true"></aside>
+<section aria-label="Vista estática de la zona de respuesta">
+<label for="respuesta"><b class="inicio">01</b><b class="ultimo">05</b> Resultado de tu guía</label>
+<input id="respuesta" disabled placeholder="— / —"><button disabled>Comprobar →</button>
+</section>
+</main></html>
