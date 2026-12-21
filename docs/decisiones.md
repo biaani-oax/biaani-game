@@ -25,3 +25,4 @@ Para agregar: copia una fila, siguiente número, fecha, quién decidió (siempre
 | D-17 | 2026-12-21 | Conservar la cigarra y dar al bot expresiones y extremidades en una selva bioluminiscente abundante en ambos estados | ✅ | Biaani · revisión de PHOSPHOR |
 | D-18 | 2026-12-21 | Reducir la saturación visual de la recta final y conservar el inicio | ✅ | Biaani · revisión de PHOSPHOR |
 | D-19 | 2026-12-21 | Aplicar al inicio la transparencia del entorno de la recta final | ✅ | Biaani · revisión de PHOSPHOR |
+| D-20 | 2026-12-21 | Estilo aprobado. Construir el demo local, con contenido del repositorio y ajustes configurables | ✅ | Biaani · chat de fase 3 |

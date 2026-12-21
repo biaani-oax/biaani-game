@@ -12,12 +12,12 @@ Este repositorio es el **espacio de trabajo compartido** entre Biaani (dueño), 
 
 | Campo | Valor |
 |---|---|
-| Fase | **2. Estilo PHOSPHOR** (en revisión) |
-| Siguiente fase | **3. Construcción**, pendiente de aprobación |
-| Siguiente paso | Revisar el [duelo PHOSPHOR](docs/demo/estilo.md) en sus dos estados |
+| Fase | **3. Construcción** (en curso) |
+| Siguiente fase | **4. Integración**, pendiente de aprobación |
+| Siguiente paso | Conectar el duelo al adaptador |
 | Tema del demo | F3 · Fracciones que sí se juntan (suma y resta de fracciones) |
-| Quién tiene el turno | Biaani |
-| Bloqueos | La guía F3 aún no está en el repositorio de guías (ver *Pendientes*) |
+| Quién tiene el turno | ChatGPT |
+| Bloqueos | El demo dispone de la muestra. El contenido completo depende de la exportación a data/ |
 
 ### Fases del demo
 
@@ -34,8 +34,8 @@ flowchart LR
 |---|---|---|---|
 | 0. Repositorio | Claude | Estructura, reglas, diseño, contrato | ✅ Terminada |
 | 1. Concepto | ChatGPT + Biaani | `docs/demo/concepto.md`: ciclo de juego en 5 a 8 pasos y lista de pantallas | ✅ Aprobada |
-| 2. Estilo | ChatGPT + Biaani | 3 direcciones visuales en texto; luego 1 pantalla estática en `src/juego/` (máx. 150 líneas) | ⏳ En revisión |
-| 3. Construcción | ChatGPT | Una pantalla o mecánica por PR, empezando por el duelo contra el sub-jefe | ⬜ |
+| 2. Estilo | ChatGPT + Biaani | 3 direcciones visuales en texto; luego 1 pantalla estática en `src/juego/` (máx. 150 líneas) | ✅ Aprobada |
+| 3. Construcción | ChatGPT | Una pantalla o mecánica por PR, empezando por el duelo contra el sub-jefe | ⏳ En curso |
 | 4. Integración | Claude + Biaani | Servicio de revisión, herramienta LTI, despliegue | ⬜ |
 
 ## Estructura
@@ -151,6 +151,7 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Conecta el adaptador local al catálogo y revisa fracciones exactas.
 - 2026-12-21 · ChatGPT · Iguala la transparencia del fondo en ambos estados de PHOSPHOR.
 - 2026-12-21 · ChatGPT · Atenúa la vegetación y simplifica el micelio solo en la recta final.
 - 2026-12-21 · ChatGPT · Amplía la selva y las expresiones del bot en ambos estados del duelo. En la recta final el micelio invade el entorno.
