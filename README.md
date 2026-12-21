@@ -12,9 +12,9 @@ Este repositorio es el **espacio de trabajo compartido** entre Biaani (dueño), 
 
 | Campo | Valor |
 |---|---|
-| Fase | **1. Concepto del demo F3** (en revisión) |
-| Siguiente fase | **2. Estilo**, pendiente de aprobación |
-| Siguiente paso | Revisar el [concepto F3](docs/demo/concepto.md) y decidir si se aprueba |
+| Fase | **2. Estilo PHOSPHOR** (en revisión) |
+| Siguiente fase | **3. Construcción**, pendiente de aprobación |
+| Siguiente paso | Revisar el [duelo PHOSPHOR](docs/demo/estilo.md) en sus dos estados |
 | Tema del demo | F3 · Fracciones que sí se juntan (suma y resta de fracciones) |
 | Quién tiene el turno | Biaani |
 | Bloqueos | La guía F3 aún no está en el repositorio de guías (ver *Pendientes*) |
@@ -33,8 +33,8 @@ flowchart LR
 | Fase | Quién | Entregable | Estado |
 |---|---|---|---|
 | 0. Repositorio | Claude | Estructura, reglas, diseño, contrato | ✅ Terminada |
-| 1. Concepto | ChatGPT + Biaani | `docs/demo/concepto.md`: ciclo de juego en 5 a 8 pasos y lista de pantallas | ⏳ En revisión |
-| 2. Estilo | ChatGPT + Biaani | 3 direcciones visuales en texto; luego 1 pantalla estática en `src/juego/` (máx. 150 líneas) | ⬜ |
+| 1. Concepto | ChatGPT + Biaani | `docs/demo/concepto.md`: ciclo de juego en 5 a 8 pasos y lista de pantallas | ✅ Aprobada |
+| 2. Estilo | ChatGPT + Biaani | 3 direcciones visuales en texto; luego 1 pantalla estática en `src/juego/` (máx. 150 líneas) | ⏳ En revisión |
 | 3. Construcción | ChatGPT | Una pantalla o mecánica por PR, empezando por el duelo contra el sub-jefe | ⬜ |
 | 4. Integración | Claude + Biaani | Servicio de revisión, herramienta LTI, despliegue | ⬜ |
 
@@ -151,5 +151,6 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Tras aprobarse el concepto, presenta el duelo estático PHOSPHOR y su recta final.
 - 2026-12-21 · ChatGPT · Propone el ciclo F3, la liberación de la cigarra y su papel como guía de Maestro.
 - 2026-12-19 · Claude · Primer commit: estructura, `AGENTS.md`, diseño, arquitectura, contrato del adaptador, plan de integración con Moodle, muestra F3 de 10 preguntas y submódulos `moodle`, `moodle-server` y `biaani-infra`.
