@@ -12,8 +12,9 @@ const audio = {cambiar(){}, tono(){}, iniciar(){}};
 function pantalla(nombre, titulo, cuerpo) {
   clearInterval(pulso);
   vista=nombre;
+  raiz.dataset.vista=nombre;
   raiz.className='';
-  raiz.innerHTML=`<header><b>${texto(titulo)}</b><nav>${boton('salir','← Volver')}</nav></header>
+  raiz.innerHTML=`<header><b>${texto(titulo)}</b><nav>${barra(nombre)}</nav></header>
     ${temporal?'<p>Sesión temporal. Este navegador no permite guardar.</p>':''}${cuerpo}`;
   window.scrollTo(0,0);
 }
@@ -104,7 +105,7 @@ function preguntar() {
       $('aside').style.setProperty('--tiempo',100*queda/limite+'%');
       if (!queda) enviar();
     }
-    if (jefe && !r.practica && (r.i>=Math.ceil(n*.6) || (r.reloj && queda<limite*.2) || r.fallos.length>n-Math.ceil(n*ajustes.meta/100)))
+    if (jefe && !progreso.subjefe_vencido && (r.i>=Math.ceil(n*.6) || (r.reloj && queda<limite*.2) || r.fallos.length>=Math.max(1,n-Math.ceil(n*ajustes.meta/100))))
       raiz.classList.add('final');
   }
   $('form').onsubmit=e=>{e.preventDefault();enviar();};
@@ -126,7 +127,7 @@ async function resultado() {
   const libre=gana && r.nivel==='jefe' && !r.practica;
   if (!r.practica) {
     progreso.intentos.push({nivel:r.nivel,modo:'enfrentamiento',aciertos:r.aciertos,total:n,segundos:r.segundos,fecha:new Date().toISOString()});
-    if (libre) progreso.subjefe_vencido=true;
+    if (libre) { progreso.subjefe_vencido=true; progreso.insignia=true; }
     else if (gana && !progreso.niveles_superados.includes(r.nivel)) progreso.niveles_superados.push(r.nivel);
     await guardar();
   }
@@ -144,7 +145,7 @@ Object.assign(acciones,{
   siguiente:()=>++ronda.i===ronda.preguntas.length?resultado():preguntar(),
   repetir:()=>empezar(ronda.nivel,ronda.practica),
   repasar:()=>empezar(ronda.nivel,true,ronda.fallos),
-  salir:()=>empezar()
+  salir:()=>volver()
 });
 raiz.addEventListener('click',async e=>{
   const b=e.target.closest('button[data-ir]');
@@ -166,6 +167,5 @@ async function iniciar() {
   datos.temas ??= {};
   datos.ajustes={...base,...datos.ajustes};
   elegir(await adaptador.cargarTema());
-  empezar();
+  portada();
 }
-iniciar().catch(fallo);
