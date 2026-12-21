@@ -4,9 +4,9 @@ Biaani eligió PHOSPHOR. El LCD muestra a la cigarra como un dibujo científico 
 
 ## Luz e infección
 
-La paleta oscura de kit-marca/marca/tokens.css combina carbón y hueso con azul para las alas, verde para el compañero y naranja para la infección. Dos halos difusos rodean los trazos blancos. El texto queda fuera del resplandor.
+La paleta oscura de kit-marca/marca/tokens.css combina carbón y hueso con azul para las alas, verde para el compañero y naranja para la infección. Tres halos difusos rodean los trazos blancos. El texto queda fuera del resplandor.
 
-- Inicio. La cigarra conserva su simetría. Los filamentos nacen bajo los hongos de la cabeza.
+- Inicio. Los filamentos invaden el tórax y las alas de forma asimétrica. Las nervaduras, los helechos en dos planos y las esporas dan profundidad a la escena.
 - Recta final. En los últimos problemas o al borde de perder, el micelio se extiende. La maqueta propone ojos en las alas y deja despejada la respuesta.
 - Liberación futura. Al retirarse la interferencia queda la silueta limpia de la aliada.
 - Puppet Masters. La intensidad crecerá por etapas hasta un estado pendiente de diseño. Vencer a cada uno permitirá ver el mundo a través de su percepción.
