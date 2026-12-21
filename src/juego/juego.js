@@ -8,7 +8,6 @@ const boton = (accion, nombre, clase='aux', cerrado=false) =>
 const base = {inicio:60, fin:45, cantidad:5, meta:80, reloj:true, excluidas:[], musica:28, efectos:48, sonido:true, ambiente:27, animacion:true, infeccion:true, pistas:true, ensayo:true};
 let tema, datos, progreso, ajustes, ronda, pulso, temporal=false, vista;
 const acciones = {};
-const audio = {cambiar(){}, tono(){}, iniciar(){}};
 function pantalla(nombre, titulo, cuerpo) {
   clearInterval(pulso);
   vista=nombre;
