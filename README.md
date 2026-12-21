@@ -151,6 +151,7 @@ pip install -r requirements.txt
 
 Formato: `AAAA-MM-DD · quién · qué`. Lo más nuevo arriba. Cada PR agrega una línea.
 
+- 2026-12-21 · ChatGPT · Amplía la selva y las expresiones del bot en ambos estados del duelo. En la recta final el micelio invade el entorno.
 - 2026-12-21 · ChatGPT · Refuerza el brillo de PHOSPHOR y añade nervaduras, micelio, helechos y esporas al duelo.
 - 2026-12-21 · ChatGPT · Tras aprobarse el concepto, presenta el duelo estático PHOSPHOR y su recta final.
 - 2026-12-21 · ChatGPT · Propone el ciclo F3, la liberación de la cigarra y su papel como guía de Maestro.

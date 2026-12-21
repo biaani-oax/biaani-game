@@ -22,3 +22,4 @@ Para agregar: copia una fila, siguiente número, fecha, quién decidió (siempre
 | D-14 | 2026-12-21 | Reintentos ilimitados y práctica recomendada según errores. Minijuegos generalmente opcionales con alternativas accesibles en los obligatorios | ✅ | Biaani · chat de fase 1 |
 | D-15 | 2026-12-21 | PHOSPHOR con paleta Biaani. Duelo estático, infección progresiva y temas como percepción de cada Puppet Master | ✅ | Biaani · chat fase 2, sustituye D-08 |
 | D-16 | 2026-12-21 | Más brillo, cigarra con detalle biológico e infección visible desde el inicio, vegetación y esporas | ✅ | Biaani · revisión de PHOSPHOR |
+| D-17 | 2026-12-21 | Conservar la cigarra y dar al bot expresiones y extremidades en una selva bioluminiscente abundante en ambos estados | ✅ | Biaani · revisión de PHOSPHOR |
